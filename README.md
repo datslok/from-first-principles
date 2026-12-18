@@ -50,7 +50,7 @@ So in Caracal, an agent starts with about 10 KB out of 1,770 KB of documentation
 
 ## How a change is made
 
-1. **Say what you want to be true afterwards.** Then you can tell whether it worked.
+1. **Say what you want to be true afterwards.** Then you can tell whether it worked. [Defining success](defining-success.md) shows how, also when you can't say it yet.
 2. **Find the right branch** of the documentation, and what has been decided or gone wrong there before.
 3. **Decide.** The agent lays out the options, what each one costs and which it recommends. The choice is mine.
 4. **Write the test before the code,** and see it fail.
