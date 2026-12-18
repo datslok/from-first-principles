@@ -46,22 +46,28 @@ A document waits to be found. Some things can't wait, so they are sorted by when
 - **A skill** is a procedure, read when that kind of job begins: planning a change, adding a test, merging a branch.
 - **A hook** is a script that checks what the agent is about to do, and can refuse it. It takes no room until it has something to say.
 
-In Caracal, an agent starts with about 10 KB, out of 1,770 KB of documentation. Since a hook began guarding the main branch, 575 branches have been merged and nothing has been committed past them. The skills are less dependable, because the agent has to remember to use them.
-
-[Rules, skills and hooks](rules-skills-and-hooks.md) explains how to choose between them, and what each one costs.
+So in Caracal, an agent starts with about 10 KB out of 1,770 KB of documentation. [Rules, skills and hooks](rules-skills-and-hooks.md) explains how to choose between them, what each one costs, and which of them you can depend on.
 
 ## How a change is made
 
-Here is a real one, from Caracal ([the tests](https://github.com/datslok/caracal/commit/605a055), then [the fix](https://github.com/datslok/caracal/commit/fb52fc7)).
+1. **Say what you want to be true afterwards.** Then you can tell whether it worked.
+2. **Find the right branch** of the documentation, and what has been decided or gone wrong there before.
+3. **Decide.** The agent lays out the options, what each one costs and which it recommends. The choice is mine.
+4. **Write the test before the code,** and see it fail.
+5. **Make the change, then break it on purpose.** How do you know a test works, if all you have ever seen it do is pass? You plant a bug and see if the test notices. If it doesn't, the test is what needs fixing.
+6. **Write it down where it belongs:** how it works now, why it's that way, and a tick on the roadmap.
 
-1. **Say what you want to be true afterwards.** Seven times, a new rule in the language had worked on its own and failed beside an older one. I already had a test that tried every pair of uses of a list on one line. Now it had to cover changing a *window* too, which is a view of part of a list.
-2. **Find the right branch.** The mistake record had the earlier cases. The design notes said what a window may do: change its elements, but never its size.
-3. **Decide.** The agent lays out the options, what each one costs and which it recommends. The choice is mine. Here I chose to extend the test.
-4. **Write the test before the fix.** On its first run, the wider test found an eighth case, and the program crashed. It had looked up a window, and then the list grew later on the same line and moved in memory. The window was left pointing at where the list used to be.
-5. **Fix it, then break it on purpose.** The compiler was changed to refuse such a line. But how do you know a test works, if all you have ever seen it do is pass? You plant a bug and see if the test notices. Four were planted here. One got through at first, so the test gained a case that catches it.
-6. **Write it down where it belongs.** How it works now went in the architecture guide, why in the build log, and the new count in the mistake record.
+[One change, from start to finish](examples/one-change-from-start-to-finish.md) shows the six steps in a real case, where the new test crashed the program on its first run.
 
-This doesn't make the code perfect. Later the same day, an agent found [a related bug](examples/can-an-agent-find-its-way.md#the-bug-nobody-was-looking-for) that the test hadn't covered. That one is fixed now, too.
+Where does the next change come from? [The roadmap](roadmap.md) says what is finished, what comes next and what is waiting for a decision.
+
+## The three rules I'd keep
+
+- **One step at a time.** The agent finishes a small step, commits it, tells me in a few lines, and waits for my go.
+- **Research before building.** It finds out how others have done it, and saves the sources.
+- **Build for scale, not for ease.** Every plan says what its cost grows with.
+
+[The rules](rules.md) has the others, each with the problem it solves.
 
 ## Who checks the checks?
 
@@ -69,7 +75,7 @@ A safeguard costs time and attention, every time it runs. So it has to earn its 
 
 In Caracal, every mistake the agent made used to be written down and counted. Over two weeks, 190 of 849 commits touched the mistake files, and 33 of the 52 mistakes on the list had happened exactly once. Keeping track of mistakes had become a project of its own.
 
-It was too strict, so I narrowed it. A mistake now counts only if it got past the step where it was made. When one has happened three times, the agent suggests a way to prevent it, and I decide. Once something automatic stops it, it moves to a separate list and is no longer counted.
+So I narrowed it. A mistake now counts only if it got past the step where it was made. At three, the agent suggests a way to prevent it, and I decide. Once something automatic stops it, it moves to a separate list.
 
 [Two safeguards on trial](examples/safeguards-on-trial.md) tells that story in full, along with one about a check in Mewton that, as far as the logs show, has never caught a real mistake.
 
