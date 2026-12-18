@@ -49,7 +49,7 @@ Here is a real one, from Caracal ([the tests](https://github.com/datslok/caracal
 5. **Fix it, then break it on purpose.** The compiler was changed to refuse such a line. But how do you know a test works, if all you have ever seen it do is pass? You plant a bug and see if the test notices. Four were planted here. One got through at first, so the test gained a case that catches it.
 6. **Write it down where it belongs.** How it works now went in the architecture guide, why in the build log, and the new count in the mistake record.
 
-This doesn't make the code perfect. Later the same day, an agent found [a related bug](examples/can-an-agent-find-its-way.md#the-bug-nobody-was-looking-for) that the test doesn't cover.
+This doesn't make the code perfect. Later the same day, an agent found [a related bug](examples/can-an-agent-find-its-way.md#the-bug-nobody-was-looking-for) that the test hadn't covered. That one is fixed now, too.
 
 ## Who checks the checks?
 

@@ -53,7 +53,7 @@ At 24 KB, the index is probably too long to be read beside anything else. A map 
 
 While answering, one agent suspected a hole. Perhaps the compiler missed the problem when a function was passed in as a value? It marked this as a guess that needed a run.
 
-So it was run, and it was right. This program should be refused. Instead it compiles, and prints `0.0`:
+So it was run, and it was right. This program should have been refused. Instead it compiled, and printed `0.0`:
 
 ```
 grow(mut xs: List[f64]) -> i64 :=
@@ -68,9 +68,9 @@ print(call(first, u))
 
 There is no `0.0` anywhere in that program. The list moved when it grew, and `first` read the memory it had left behind. A crash would have been kinder, because a crash tells you that something is wrong.
 
-When I wrote this, the bug was recorded but not yet fixed.
+It was [fixed](https://github.com/datslok/caracal/commit/1508612) the same evening, [tests first](https://github.com/datslok/caracal/commit/07a2c09). The compiler now refuses the program and says why, as it already did when the function was called directly.
 
-Both agents in the second test also found the same outdated sentence in the design documents.
+Both agents in the second test also found the same outdated sentence in the design documents. That is corrected as well.
 
 ## What I took from it
 
