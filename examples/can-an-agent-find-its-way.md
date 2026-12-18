@@ -1,6 +1,6 @@
 # Can a fresh agent find its way?
 
-Branching documentation rests on one claim: someone who knows nothing about a project can find what they need by following the documents. It sounds reasonable. Many wrong things do, so on 18 December 2026 I had it tested in [Caracal](https://github.com/datslok/caracal).
+Branching documentation rests on one claim: someone who knows nothing about a project can find what they need by following the documents. It sounds reasonable. Many wrong things do, so on 18 December 2026 I had it tested, first in [Caracal](https://github.com/datslok/caracal) and then in [Mewton](https://github.com/datslok/GameEngine).
 
 The agents got the right answers, but mostly by searching for words, not by following the documents. Read this before you rely on an index, or if you want to run a test like it.
 
@@ -8,7 +8,7 @@ The agents got the right answers, but mostly by searching for words, not by foll
 
 Each agent got a frozen copy of the project and one question. It had no earlier conversation to lean on, and could read and search, but not change, build or run anything. What it read was counted from the recording of its session, not from what it said it had read.
 
-The questions were about a real problem. A *window* is a view of part of a list. If the list grows while the window is in use, the list may have to move to somewhere with more room, and the window is left pointing at an empty house. Earlier that day, Caracal's compiler had begun refusing one form of this, which used to crash.
+The questions in Caracal were about a real problem. A *window* is a view of part of a list. If the list grows while the window is in use, the list may have to move to somewhere with more room, and the window is left pointing at an empty house. Earlier that day, Caracal's compiler had begun refusing one form of this, which used to crash.
 
 ## The first test, where the question gave away the answer
 
@@ -45,9 +45,9 @@ What to compare was written down before any results came in. Otherwise it's far 
 
 **The line made no difference that I can see.** With one run each, the small gaps mean nothing.
 
-Why not? The recordings give a hint. All three agents opened the index, but together with other files. That was too much text at once, so it was cut to about 2,000 characters. One agent saw none of the index's entries, and the other two saw 16 each. Nobody went back for the rest.
+Why not? The recordings give a hint. All three agents so far had opened the index, but together with other files. That was too much text at once, so it was cut to about 2,000 characters. One agent saw none of the index's entries, and the other two saw 16 each. Nobody went back for the rest.
 
-At 24 KB, the index is probably too long to be read beside anything else. A map that doesn't fit on the table is hard to navigate by. But this is a guess until it has been tested, with a short index of topics that each link to a list of their own, and the same question again.
+So I had an explanation: at 24 KB, the index was too long to be read beside anything else. A map that doesn't fit on the table is hard to navigate by. It was a good explanation. It lasted until the next test.
 
 ## The bug nobody was looking for
 
@@ -72,14 +72,42 @@ It was [fixed](https://github.com/datslok/caracal/commit/1508612) the same eveni
 
 Both agents in the second test also found the same outdated sentence in the design documents. That is corrected as well.
 
+## The third test, where a shorter index wasn't read either
+
+Mewton's index is 8 KB, a third of the length, and its root instructions already pointed to it. If length was the problem, an agent should read this one.
+
+The question was about shadows. Mewton is getting a new kind of detailed shadow from the sun, and sometimes a piece of it isn't ready in time:
+
+> Sometimes the engine doesn't have the sun's detailed shadow ready for a spot on the screen. What do we see there today, is that part finished or still being built, and if I want it to show something else instead, what would we have to touch and how would I check the result by eye?
+
+I had an answer key written before the agent started, and its answer agreed with all of it. It also told me which game to start, where to stand, what to switch on and what to look for. It even warned me about thin shadows under the trees that have nothing to do with the matter.
+
+It was quick, too:
+
+| | Caracal, second test | Mewton |
+|---|---|---|
+| First proper read of the architecture page | 13th and 14th lookup | 4th lookup |
+| Text read before that | about 150,000 characters | about 32,000 characters |
+| Lookups in total | 24 and 26 | 20 |
+
+And the index? It never read it. It only searched it for the word "shadow".
+
+What it did was list the folders and search for that word, and there was a file called `virtual-shadows.md`. **The name of the file was the signpost.** In Caracal, the page it needed was called `windows.md`, and nobody had told the agent that a part of a list is called a window.
+
+The comparison isn't fair. The projects are different, and my question happened to share a word with the file name. But it did take my explanation apart. A long index may still be a problem. Making it shorter just isn't enough to get it read.
+
+A second agent was again given only the report. It could tell what was confirmed and what needed my eyes. It also noticed that the recommended change might look worse than what is there today, and that "leave it alone for now" was missing from the list of choices.
+
 ## What I took from it
 
 - **Ask in plain words.** A name from the code turns a test of navigation into a test of search.
 - **Change one thing at a time,** and decide what counts as success before you see the results.
 - **Count from the recording.** The answers looked fine. Only the recordings showed that the index had been cut off.
-- **Tell agents to read the index, and keep it short enough that they can.** An index that is kept up to date and never read is a very well-organised waste of time.
+- **Name a file with the word someone would search for.** If people would call it something else, put that word in the text as well.
+- **Don't count on the index being read.** Keep it short and point to it, but an index that is kept up to date and never read is a very well-organised waste of time.
 - **Follow up on what an agent marks as a guess.** That's where the bug was.
+- **Be most careful with an explanation you like.** Mine fitted everything I had seen, right up to the next thing I saw.
 
 ## What this doesn't show
 
-It was three runs, in one project, about one subject, with one kind of agent. It shows what can go wrong, not how often. It also doesn't show that branching documentation beats plain search. Here, search did most of the work.
+It was four runs, in two projects, with one kind of agent. It shows what can go wrong, not how often. It also doesn't show that branching documentation beats plain search. Here, search did most of the work. What the branches gave it was something worth finding: one page per system, saying how it works now.

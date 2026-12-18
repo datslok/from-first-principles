@@ -36,7 +36,7 @@ Three rules hold it together:
 - **A link says when to follow it.** You should be able to stop reading as soon as you know enough.
 - **Every file has a size limit, and a script enforces it.** A file that is too long gets split, or its facts move to where they belong. Cutting until the meaning is gone doesn't count as tidying.
 
-Does it work? Partly. I [tested it](examples/can-an-agent-find-its-way.md) on three fresh agents. They all opened Caracal's index, and each time most or all of it was cut off, because it was too long to read together with other files. They got to their answers by searching instead. So keep the index short, and have the root instructions point to it.
+Does it work? Partly. I [tested it](examples/can-an-agent-find-its-way.md) on four fresh agents, and all of them got the right answer. None of them read the index properly. They searched for words instead, and the quickest one seems to have found its page because the file was named after the thing it was about. So name a file with the word someone would search for. The index is the second way in, not the first.
 
 ## How a change is made
 
@@ -83,6 +83,7 @@ If a script can check a rule, a script should. Everything else relies on the age
 Start small. Add a part when you have the problem it solves, and not before.
 
 - Write one page of instructions: what the project is, how to build and test it, and the few rules that always hold.
+- Name each document with the word someone would search for.
 - Add a short index, one line per document, saying when to read it. Point to it from the instructions.
 - Before your next change, write down how you'll know that it worked.
 - When the tests pass, break the code on purpose and see if they notice.
