@@ -38,6 +38,18 @@ Three rules hold it together:
 
 Does it work? Partly. I [tested it](examples/can-an-agent-find-its-way.md) on four fresh agents, and all of them got the right answer. None of them read the index properly. They searched for words instead, and the quickest one seems to have found its page because the file was named after the thing it was about. So name a file with the word someone would search for. The index is the second way in, not the first.
 
+## Rules, skills and hooks
+
+A document waits to be found. Some things can't wait, so they are sorted by when they're needed:
+
+- **A rule** arrives when a certain kind of file is touched.
+- **A skill** is a procedure, read when that kind of job begins: planning a change, adding a test, merging a branch.
+- **A hook** is a script that checks what the agent is about to do, and can refuse it. It takes no room until it has something to say.
+
+In Caracal, an agent starts with about 10 KB, out of 1,770 KB of documentation. Since a hook began guarding the main branch, 575 branches have been merged and nothing has been committed past them. The skills are less dependable, because the agent has to remember to use them.
+
+[Rules, skills and hooks](rules-skills-and-hooks.md) explains how to choose between them, and what each one costs.
+
 ## How a change is made
 
 Here is a real one, from Caracal ([the tests](https://github.com/datslok/caracal/commit/605a055), then [the fix](https://github.com/datslok/caracal/commit/fb52fc7)).
