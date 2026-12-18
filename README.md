@@ -103,3 +103,7 @@ Reasoning from first principles is at least as old as Aristotle, and others use 
 
 - [Harness engineering](https://openai.com/index/harness-engineering/) (OpenAI) and [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (Anthropic), on setting up a repository for agents.
 - [Diátaxis](https://diataxis.fr/start-here/), on organising documentation around what the reader needs.
+
+## License
+
+© 2026 Axel Kolstad. You may share and adapt this guide, also commercially, as long as you credit me, link to the license and say what you changed: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The full text is in [LICENSE](LICENSE).
