@@ -34,7 +34,7 @@ Three rules hold it together:
 
 - **Every fact has one home.** Everywhere else links to it. A fact written in two places will sooner or later be two different facts.
 - **A link says when to follow it.** You should be able to stop reading as soon as you know enough.
-- **Every file has a size limit, and a script enforces it.** A file that is too long gets split, or its facts move to where they belong. Cutting until the meaning is gone doesn't count as tidying.
+- **Almost every file has a size limit, and a script enforces it.** A file that is too long gets split, or its facts move to where they belong. Cutting until the meaning is gone doesn't count as tidying. The exception I work from every day is the roadmap, and [it shows](roadmap.md#where-it-goes-wrong).
 
 Does it work? Partly. I [tested it](examples/can-an-agent-find-its-way.md) on four fresh agents, and all of them got the right answer. None of them read the index properly. They searched for words instead, and the quickest one seems to have found its page because the file was named after the thing it was about. So name a file with the word someone would search for. The index is the second way in, not the first.
 
@@ -88,11 +88,11 @@ If a script can check a rule, a script should. Everything else relies on the age
 | Status | Practice |
 |---|---|
 | **Automated** in both projects | Size limits, broken paths and unlisted documents, checked before every commit |
-| | Code is refused if no test came first, unless there is a stated reason |
-| | A question to me is held back until the agent has loaded the planning procedure |
+| —"— | Code is refused if no test came first, unless there is a stated reason |
+| —"— | A question to me is held back until the agent has loaded the planning procedure |
 | **Agreed, not enforced** | Research before building, and choosing the right documents to read |
-| | Planting bugs to test the tests (Caracal has a tool for it, but the agent has to use it) |
-| | Stopping to ask me after two failed attempts |
+| —"— | Planting bugs to test the tests (Caracal has a tool for it, but the agent has to use it) |
+| —"— | Stopping to ask me after two failed attempts |
 | **Tried once** | [Seeing whether a fresh agent can find its way](examples/can-an-agent-find-its-way.md) with only the project's files |
 | **Not done yet** | Going through the safeguards regularly, and removing those that never catch anything |
 
