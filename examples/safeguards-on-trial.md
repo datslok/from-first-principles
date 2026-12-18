@@ -23,7 +23,7 @@ That also covers a commit message that mentions both. The check couldn't tell us
 | Are there fewer false alarms? | Of 58,584 logged commands, the old check refused 9 and the new one 1 | [Build log](https://github.com/datslok/GameEngine/blob/main/docs/buildlog/tools-2.md) |
 | Does that hold when repeated? | Of 43,932 logged commands, without duplicates, the old check refused 9 and the new one 2 | Replayed for this guide |
 | Do the tests notice a broken check? | 20 of 20 planted bugs caught | Build log |
-| | Two more, one making the check too lax and one too strict, both caught | Repeated for this guide |
+| —"— | Two more, one making the check too lax and one too strict, both caught | Repeated for this guide |
 
 The two samples differ in size, and I can't fully say why, because the build log doesn't say how its commands were counted. That is a small lesson of its own.
 
