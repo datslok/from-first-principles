@@ -98,9 +98,17 @@ If a script can check a rule, a script should. Everything else relies on the age
 
 ## Try it
 
-Start small. Add a part when you have the problem it solves, and not before.
+What do you set up on the first day? That depends on whether you have had these problems before.
+
+- **If you have,** set it all up at once. You already know what each part is for, and adding it later is more work.
+- **If you haven't,** begin with one page of instructions and a roadmap. Add the rest when you have the problem it solves, and not before.
+
+Copy the structure, not the details. Which checks, limits and skills you need depends on what you're building.
+
+To begin small:
 
 - Write one page of instructions: what the project is, how to build and test it, and the few rules that always hold.
+- Make [a roadmap](roadmap.md): the first milestone, and the next few steps towards it.
 - Name each document with the word someone would search for.
 - Add a short index, one line per document, saying when to read it. Point to it from the instructions.
 - Before your next change, write down how you'll know that it worked.
